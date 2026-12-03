@@ -103,3 +103,112 @@ if (contactForm) {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Mobile menu toggle
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    });
+  });
+}
+
+// Copy-to-clipboard buttons
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const value = btn.getAttribute("data-copy");
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      notify(`Copied: ${value}`);
+    } catch {
+      notify(`Copy failed — ${value}`);
+    }
+  });
+});
+
+// Scroll-reveal animations
+const revealTargets = document.querySelectorAll(".section-head, .card, .social, .contact");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealTargets.forEach((el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+}
+
+// Active nav link highlight on scroll
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".navlinks a");
+window.addEventListener(
+  "scroll",
+  () => {
+    let current = "";
+    sections.forEach((sec) => {
+      if (window.scrollY >= sec.offsetTop - 140) {
+        current = sec.getAttribute("id") || "";
+      }
+    });
+    navItems.forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+    });
+  },
+  { passive: true }
+);
+
+// EN / FR language toggle
+const TRANSLATIONS = {
+  en: {
+    nav_about: "About",
+    nav_links: "Links",
+    nav_experience: "Experience",
+    nav_projects: "Projects",
+    nav_contact: "Contact",
+    certs_title: "Education & Coursework"
+  },
+  fr: {
+    nav_about: "À propos",
+    nav_links: "Liens",
+    nav_experience: "Expérience",
+    nav_projects: "Projets",
+    nav_contact: "Contact",
+    certs_title: "Formation & Cours"
+  }
+};
+
+let currentLang = "en";
+const langToggle = document.getElementById("langToggle");
+if (langToggle) {
+  langToggle.addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "fr" : "en";
+    langToggle.textContent = currentLang === "en" ? "FR" : "EN";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && TRANSLATIONS[currentLang][key]) {
+        el.textContent = TRANSLATIONS[currentLang][key];
+      }
+    });
+    notify(currentLang === "fr" ? "Langue : Français" : "Language: English");
+  });
+}

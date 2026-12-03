@@ -24,13 +24,17 @@
 <body>
   <header class="wrap nav">
     <a class="brand" href="#home">RR<span>.</span></a>
-    <nav class="navlinks">
-      <a href="#about">About</a>
-      <a href="#links">Links</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="navlinks" id="navLinks">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#links" data-i18n="nav_links">Links</a>
+        <a href="#experience" data-i18n="nav_experience">Experience</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">FR</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
   </header>
 
   <main>
@@ -144,6 +148,15 @@
           <span class="chip">Database management</span>
           <span class="chip">Problem-solving</span>
         </div>
+
+        <div class="certs">
+          <div class="certs-title" data-i18n="certs_title">Education &amp; Coursework</div>
+          <div class="chips">
+            <span class="chip">Management Information Systems (Year 3)</span>
+            <span class="chip">SQL &amp; Relational Databases</span>
+            <span class="chip">AI &amp; Automation Foundations</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,8 +243,10 @@
             <p>I'm open to learning, collaborating and contributing to a professional team.</p>
             <div class="contact-meta">
               <a href="mailto:rekikraafet17@gmail.com">rekikraafet17@gmail.com</a>
+              <button class="copy-btn" type="button" data-copy="rekikraafet17@gmail.com">Copy email</button>
               <span>·</span>
               <a href="tel:+21629138281">+216 29 138 281</a>
+              <button class="copy-btn" type="button" data-copy="+216 29 138 281">Copy phone</button>
               <span>/</span>
               <a href="tel:+21624237141">+216 24 237 141</a>
             </div>
@@ -260,5 +275,6 @@
 
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
+  <!-- Optional Analytics: paste your Cloudflare Web Analytics or GoatCounter script here -->
 </body>
 </html>

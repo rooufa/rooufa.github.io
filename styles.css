@@ -62,13 +62,52 @@ button {
 
 .navlinks {
   display: flex;
+  align-items: center;
   gap: 26px;
   color: var(--muted);
   font-size: 13px;
 }
 
-.navlinks a:hover {
+.navlinks a:hover,
+.navlinks a.active {
   color: var(--gold);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang-toggle {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lang-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* Hero */
@@ -492,6 +531,49 @@ button {
   color: var(--gold);
 }
 
+.copy-btn {
+  background: rgba(201, 166, 107, 0.1);
+  border: 1px solid rgba(201, 166, 107, 0.28);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.copy-btn:hover {
+  background: rgba(201, 166, 107, 0.2);
+}
+
+.certs {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.certs-title {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .contact-form {
   display: grid;
   gap: 12px;
@@ -572,11 +654,34 @@ button {
 @media (max-width: 760px) {
   .nav {
     height: 66px;
+    position: relative;
+  }
+
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
   }
 
   .navlinks {
-    gap: 13px;
-    font-size: 11px;
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    background: rgba(18, 20, 24, 0.98);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 13px;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+  }
+
+  .navlinks.open {
+    display: flex;
   }
 
   .hero {
