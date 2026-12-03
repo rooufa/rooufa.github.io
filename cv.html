@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raafet Rekik — CV</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0c;
+      --panel: #121418;
+      --text: #f4f1eb;
+      --muted: #a6a7ad;
+      --gold: #c9a66b;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      padding: 36px 20px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--gold);
+      color: #15120d;
+      border-color: var(--gold);
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      font: 600 38px/1.1 'Playfair Display', serif;
+      margin: 6px 0 8px;
+    }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; max-width: 460px; }
+    .meta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta a { color: var(--text); text-decoration: none; }
+    .meta a:hover { color: var(--gold); }
+    h2 {
+      font: 600 18px 'Playfair Display', serif;
+      color: var(--gold);
+      margin: 24px 0 10px;
+    }
+    p, li { color: #d1d1d6; font-size: 14px; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      font-size: 12px;
+      color: #e4d6c0;
+      border: 1px solid rgba(201, 166, 107, 0.28);
+      background: rgba(201, 166, 107, 0.08);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 24px; }
+      .head { flex-direction: column; }
+      .meta { text-align: left; }
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { background: #fff; border: none; padding: 0; color: #111; }
+      .eyebrow, h2 { color: #8c6d3b; }
+      .sub, .meta, p, li { color: #333; }
+      .meta a { color: #111; }
+      .tag { color: #333; border-color: #bbb; background: #f6f3ee; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Back to portfolio</a>
+    <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Curriculum Vitae · Tunisia</div>
+        <h1>Raafet Rekik</h1>
+        <p class="sub">Third-year Management Information Systems student. Fluent in Arabic and English, interested in IT, AI projects and international opportunities.</p>
+      </div>
+      <div class="meta">
+        <div><a href="mailto:rekikraafet17@gmail.com">rekikraafet17@gmail.com</a></div>
+        <div>+216 29 138 281 / +216 24 237 141</div>
+        <div><a href="https://www.linkedin.com/in/raafet-rekik-1530ba17a" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/rooufa" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Education</h2>
+      <p><strong>Management Information Systems (Informatique de Gestion)</strong> — Third-year student, Tunisia</p>
+      <p>Focus areas: programming, SQL, database management, information systems, analytical thinking and problem-solving.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <ul>
+        <li><strong>Administration — Notary Office:</strong> Administrative assistance, document organization, and careful handling of daily responsibilities.</li>
+        <li><strong>Customer Service — Restaurant Service:</strong> Professional interaction with people in a fast-paced environment, teamwork, and time management.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Languages</h2>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">Programming</span>
+        <span class="tag">Database Management</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Organization</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Problem-solving</span>
+        <span class="tag">Arabic (Fluent)</span>
+        <span class="tag">English (Fluent)</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

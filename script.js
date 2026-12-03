@@ -1,0 +1,105 @@
+// Add your real destination URLs here.
+const PROFILE_LINKS = {
+  whatsapp: "https://wa.me/21629138281",
+  instagram: "https://www.instagram.com/rekik_raafet/",
+  email: "rekikraafet17@gmail.com",
+  discord: "https://discord.com/users/752948812284297258",
+  github: "https://github.com/rooufa",
+  linkedin: "https://www.linkedin.com/in/raafet-rekik-1530ba17a"
+};
+
+const LINK_DEFS = [
+  ["whatsapp", "WA", "WhatsApp", "Message me"],
+  ["instagram", "IG", "Instagram", "Social profile"],
+  ["email", "@", "Email", "Get in touch"],
+  ["discord", "DS", "Discord", "Connect with me"],
+  ["github", "GH", "GitHub", "Code & projects"],
+  ["linkedin", "in", "LinkedIn", "Professional profile"]
+];
+
+const grid = document.getElementById("socialLinks");
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function notify(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+LINK_DEFS.forEach(([key, icon, label, sub]) => {
+  const a = document.createElement("a");
+  a.className = "social";
+  a.href = PROFILE_LINKS[key] || "#";
+  a.innerHTML = `<span class="ico">${icon}</span><span><b>${label}</b><small>${sub}</small></span><span class="social-arrow">↗</span>`;
+
+  a.addEventListener("click", (e) => {
+    if (!PROFILE_LINKS[key]) {
+      e.preventDefault();
+      notify(`Add your ${label} destination URL in PROFILE_LINKS inside script.js.`);
+    } else if (key !== "email") {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+  });
+
+  if (key === "email" && PROFILE_LINKS.email && !PROFILE_LINKS.email.startsWith("mailto:")) {
+    a.href = "mailto:" + PROFILE_LINKS.email;
+  }
+
+  grid.appendChild(a);
+});
+
+document.getElementById("emailCta").addEventListener("click", (e) => {
+  if (!PROFILE_LINKS.email) {
+    e.preventDefault();
+    notify("Add your email address in PROFILE_LINKS inside script.js.");
+  } else {
+    e.preventDefault();
+    location.href = PROFILE_LINKS.email.startsWith("mailto:")
+      ? PROFILE_LINKS.email
+      : "mailto:" + PROFILE_LINKS.email;
+  }
+});
+
+// Optional: add a Formspree or Web3Forms endpoint here for direct submissions.
+// If left empty, the form opens the visitor's email client with their message pre-filled.
+const CONTACT_FORM_ENDPOINT = "";
+
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!CONTACT_FORM_ENDPOINT) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      location.href = `mailto:${PROFILE_LINKS.email}?subject=${subject}&body=${body}`;
+      notify("Opening your email client...");
+      return;
+    }
+
+    try {
+      const res = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+      if (res.ok) {
+        contactForm.reset();
+        notify("Message sent! Thank you for reaching out.");
+      } else {
+        notify("Could not send message. Please use the email link instead.");
+      }
+    } catch {
+      notify("Network error. Please use the email link instead.");
+    }
+  });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
