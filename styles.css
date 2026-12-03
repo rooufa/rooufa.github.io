@@ -311,6 +311,12 @@ button {
   font-size: 13px;
 }
 
+.social-body {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
 .social b {
   display: block;
   font-size: 13px;
@@ -320,6 +326,29 @@ button {
   display: block;
   color: var(--muted);
   font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-detail {
+  color: var(--gold) !important;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: max-height 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+}
+
+.social:hover .social-sub,
+.social:focus-visible .social-sub {
+  display: none;
+}
+
+.social:hover .social-detail,
+.social:focus-visible .social-detail {
+  max-height: 24px;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .social-arrow {

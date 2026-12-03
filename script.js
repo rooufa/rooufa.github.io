@@ -9,12 +9,12 @@ const PROFILE_LINKS = {
 };
 
 const LINK_DEFS = [
-  ["whatsapp", "WA", "WhatsApp", "Message me"],
-  ["instagram", "IG", "Instagram", "Social profile"],
-  ["email", "@", "Email", "Get in touch"],
-  ["discord", "DS", "Discord", "Connect with me"],
-  ["github", "GH", "GitHub", "Code & projects"],
-  ["linkedin", "in", "LinkedIn", "Professional profile"]
+  ["whatsapp", "WA", "WhatsApp", "Message me", "+216 29 138 281 · +216 24 237 141"],
+  ["instagram", "IG", "Instagram", "Social profile", "@rekik_raafet"],
+  ["email", "@", "Email", "Get in touch", "rekikraafet17@gmail.com"],
+  ["discord", "DS", "Discord", "Connect with me", "ID: 752948812284297258"],
+  ["github", "GH", "GitHub", "Code & projects", "github.com/rooufa"],
+  ["linkedin", "in", "LinkedIn", "Professional profile", "in/raafet-rekik-1530ba17a"]
 ];
 
 const grid = document.getElementById("socialLinks");
@@ -28,11 +28,11 @@ function notify(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-LINK_DEFS.forEach(([key, icon, label, sub]) => {
+LINK_DEFS.forEach(([key, icon, label, sub, detail]) => {
   const a = document.createElement("a");
   a.className = "social";
   a.href = PROFILE_LINKS[key] || "#";
-  a.innerHTML = `<span class="ico">${icon}</span><span><b>${label}</b><small>${sub}</small></span><span class="social-arrow">↗</span>`;
+  a.innerHTML = `<span class="ico">${icon}</span><span class="social-body"><b>${label}</b><small class="social-sub">${sub}</small><small class="social-detail">${detail}</small></span><span class="social-arrow">↗</span>`;
 
   a.addEventListener("click", (e) => {
     if (!PROFILE_LINKS[key]) {
